@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kòsílẹ̀ - Debts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 lang="yo">Kòsílẹ̀</h1>
+    <p class="tagline">Your market record book</p>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" aria-label="Add Records">Records</a>
+      <a href="debts.html" class="active" aria-current="page">Debts</a>
+      <a href="weekly.html">Weekly</a>
+      <a href="profile.html" aria-label="Trust Profile">Trust</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Debts</h2>
+    <div class="summary">
+      <div class="summary-box">
+        <span class="summary-label">Total owed to you</span>
+        <strong id="total-owed" class="summary-number">-</strong>
+      </div>
+      <div class="summary-box late">
+        <span class="summary-label">Already late</span>
+        <strong id="total-late" class="summary-number">-</strong>
+      </div>
+    </div>
+
+    <p class="hint">Longest overdue first. Tap <b>Send reminder</b> to see a polite message.</p>
+
+    <div id="debt-list"></div>
+
+    <details class="card" id="settled-box" hidden>
+      <summary>Settled debts (<span id="settled-count">0</span>)</summary>
+      <ul id="settled-list" class="saved-list"></ul>
+    </details>
+  </main>
+
+  <!-- The payment box. Hidden until you tap "Record payment". -->
+  <div id="payment-overlay" class="overlay" hidden>
+    <div class="reminder-box" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+      <h3 id="payment-title">Record a payment</h3>
+      <p id="payment-info"></p>
+      <label for="payment-amount" class="field-label">Amount paid (₦)</label>
+      <input id="payment-amount" class="big-input" type="text" inputmode="numeric" autocomplete="off">
+      <p id="payment-error" class="store-warning" role="alert"></p>
+      <button type="button" id="payment-save" class="btn">Save payment</button>
+      <button type="button" id="payment-full" class="btn btn-gold">Pay in full</button>
+      <button type="button" id="payment-cancel" class="btn btn-gold">Cancel</button>
+    </div>
+  </div>
+
+  <!-- The reminder box. It stays hidden until you tap "Send reminder". -->
+  <div id="reminder-overlay" class="overlay" hidden>
+    <div class="reminder-box" role="dialog" aria-modal="true" aria-labelledby="reminder-title">
+      <h3 id="reminder-title">Reminder for ...</h3>
+
+      <div class="lang-row">
+        <button type="button" class="lang-btn" data-lang="english">English</button>
+        <button type="button" class="lang-btn" data-lang="pidgin">Pidgin</button>
+        <button type="button" class="lang-btn" data-lang="yoruba" lang="yo">Yorùbá</button>
+      </div>
+
+      <textarea id="reminder-text" rows="9" readonly></textarea>
+
+      <button type="button" id="copy-btn" class="btn">Copy message</button>
+      <button type="button" id="close-btn" class="btn btn-gold">Close</button>
+      <p id="copy-note" class="message" role="status"></p>
+      <p class="hint">Paste it into WhatsApp or SMS. Kòsílẹ̀ does not send anything by itself.</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span lang="yo">Kòsílẹ̀</span> - sample data only
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

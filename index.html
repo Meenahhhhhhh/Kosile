@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kòsílẹ̀ - Add Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 lang="yo">Kòsílẹ̀</h1>
+    <p class="tagline">Your market record book</p>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page" aria-label="Add Records">Records</a>
+      <a href="debts.html">Debts</a>
+      <a href="weekly.html">Weekly</a>
+      <a href="profile.html" aria-label="Trust Profile">Trust</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Add Records</h2>
+    <div class="card">
+      <label for="sentence-input" class="field-label">Type what happened today</label>
+      <textarea id="sentence-input" rows="3"
+        placeholder="Example: sold 3 bags rice 45,000, Mama Tunde owes 20,000"></textarea>
+
+      <button id="extract-btn" class="btn" type="button">Add to table</button>
+
+      <p class="examples-label">Tap an example to try it:</p>
+      <button class="chip" type="button"
+        data-example="sold 3 bags of rice 45,000, Mama Tunde owes 20,000">English</button>
+      <button class="chip" type="button"
+        data-example="I sell 2 congo beans 8k, Mama Tunde dey owe me 20,000 for rice">Pidgin</button>
+      <button class="chip" type="button" lang="pcm"
+        data-example="I don sell 3 bags rice 45k, Mama Tunde never pay 20k">Pidgin 2</button>
+      <button class="chip" type="button" lang="yo"
+        data-example="Mo ta apo iresi mẹ́ta ₦45,000, Mama Tunde jẹ mí ní ₦20,000">Yorùbá</button>
+      <button class="chip" type="button"
+        data-example="sold twenty thousand naira rice, Baba Seun paid">Number words</button>
+      <p class="hint">This is word matching, not AI. It may miss unusual wording, so always check the table.</p>
+
+      <p id="message" class="message" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h3>Your records</h3>
+      <p id="empty-note">No records yet. Add one above.</p>
+
+      <div class="table-wrap">
+        <table id="records-table" class="records" hidden>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Amount (₦)</th>
+              <th>Cost (₦, optional)</th>
+              <th>Customer</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Check each row, fix anything wrong, then tap Save. Cost is what you paid for the goods. It is used to work out profit.</p>
+      <button id="save-btn" class="btn" type="button" hidden>Save these records</button>
+    </div>
+
+    <div class="card">
+      <h3>Saved records</h3>
+      <p class="hint">Your latest 15 saved records. They stay here after you refresh.</p>
+      <ul id="saved-list" class="saved-list"></ul>
+      <p id="saved-empty" hidden>Nothing saved yet.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="yo">Kòsílẹ̀</span> - sample data only
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

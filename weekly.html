@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kòsílẹ̀ - Weekly profit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <h1 lang="yo">Kòsílẹ̀</h1>
+    <p class="tagline">Your market record book</p>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" aria-label="Add Records">Records</a>
+      <a href="debts.html">Debts</a>
+      <a href="weekly.html" class="active" aria-current="page">Weekly</a>
+      <a href="profile.html" aria-label="Trust Profile">Trust</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Weekly profit</h2>
+
+    <div id="week-box">
+      <div class="week-nav">
+        <button type="button" id="prev-week" class="btn btn-gold">&larr; Earlier</button>
+        <button type="button" id="next-week" class="btn btn-gold">Later &rarr;</button>
+      </div>
+      <h3 id="week-title" aria-live="polite"></h3>
+
+      <div class="card">
+        <h3>Profit</h3>
+        <div id="week-figures"></div>
+        <p id="week-formula" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h3>Money in and money owed</h3>
+        <div id="week-cash"></div>
+      </div>
+
+      <div class="card">
+        <h3>What stands out</h3>
+        <ul id="week-notes" class="facts"></ul>
+        <p class="hint">These notes are simple calculations on your records, not AI.</p>
+      </div>
+
+      <button type="button" class="btn" data-print>Print / Save as PDF</button>
+      <button type="button" class="btn btn-gold" data-csv="week">Download weekly CSV</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="yo">Kòsílẹ̀</span> - sample data only
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="insights.js"></script>
+</body>
+</html>

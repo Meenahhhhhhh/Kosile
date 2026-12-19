@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kòsílẹ̀ - Trust Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 lang="yo">Kòsílẹ̀</h1>
+    <p class="tagline">Your market record book</p>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" aria-label="Add Records">Records</a>
+      <a href="debts.html">Debts</a>
+      <a href="weekly.html">Weekly</a>
+      <a href="profile.html" class="active" aria-current="page" aria-label="Trust Profile">Trust</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Trust Profile</h2>
+    <div class="card">
+      <h3 id="biz-name">-</h3>
+      <p id="biz-details" class="biz-details"></p>
+    </div>
+
+    <div class="card score-card">
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <span id="score-number" class="score-number">0</span>
+          <span class="score-out-of">out of 100</span>
+        </div>
+      </div>
+      <p id="score-label" class="score-label"></p>
+      <p class="hint">Worked out from the last 12 months of records. See how below.</p>
+    </div>
+
+    <div class="card">
+      <h3>How the score is made</h3>
+      <div id="breakdown"></div>
+    </div>
+
+    <div class="card">
+      <h3>Business facts</h3>
+      <ul id="facts" class="facts"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Sales in the last 12 months</h3>
+      <div id="chart" class="chart"></div>
+    </div>
+
+    <button type="button" id="print-btn" class="btn">Print / Save as PDF</button>
+    <p class="hint">Sample data only. This is not a real credit score.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span lang="yo">Kòsílẹ̀</span> - sample data only
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
